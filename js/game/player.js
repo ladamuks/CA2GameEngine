@@ -39,12 +39,12 @@ class Player extends GameObject
         let renderer = this.getComponent(Renderer);
         if(input.isKeyDown("ArrowLeft"))
         {
-            physics.velocity.x = -200;
+            physics.velocity.x = -150;
             this.direction = 1;
         }
         else if(input.isKeyDown("ArrowRight"))
         {
-            physics.velocity.x = 200;
+            physics.velocity.x = 150;
             this.direction = -1;
         }
         else

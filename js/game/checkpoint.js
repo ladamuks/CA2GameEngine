@@ -19,7 +19,7 @@ class Checkpoint extends GameObject
         if(physics.isColliding(player.getComponent(Physics)))
         {
             player.setCheckpoint({x:this.x, y:this.y});
-            this.getComponent(Renderer).image.src = "./resources/images/player/Santa.png";
+            this.getComponent(Renderer).image.src = "./resources/images/checkpoint/checkpoint.png";
         }
     }
 }

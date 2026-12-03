@@ -8,15 +8,15 @@ import Checkpoint from "./checkpoint.js"
 import {Images} from "../engine/resources.js"
 import PlayerUI from "./playerUI.js"
 import Button from "./button.js"
-import BG from "./Background.js"
+import BG from "./background.js"
 
 class Level extends Game
 {
     constructor(canvasName)
     {
         super(canvasName);
-        let bgImg = new Image();
-        bgImg.src = "./resources/images/---";
+        let bg = new BG(0, 0, this.canvas.width, this.canvas.height, Images.background);
+        this.addGameObject(bg);
         this.player = new Player(0,0, Images.player);
         let bottom = this.canvas.height;
         
@@ -42,10 +42,10 @@ class Level extends Game
             this.addGameObject(p);
         }
         
-        let collectibles = [new Collectible(150, bottom-430, 30, 30, 'yellow', Images.collectible),
-                            new Collectible(820, bottom-280, 30, 30, 'yellow', Images.collectible),
-                            new Collectible(1360, bottom-115, 30, 30, 'yellow', Images.collectible),
-                            new Collectible(800, bottom-50, 30, 30, 'yellow', Images.collectible)];
+        let collectibles = [new Collectible(150, bottom-430, 30, 30, 'red', Images.collectible),
+                            new Collectible(820, bottom-280, 30, 30, 'red', Images.collectible),
+                            new Collectible(1360, bottom-115, 30, 30, 'red', Images.collectible),
+                            new Collectible(800, bottom-50, 30, 30, 'red', Images.collectible)];
         for(const c of collectibles)
         {
             this.addGameObject(c);
@@ -58,7 +58,7 @@ class Level extends Game
             this.addGameObject(e);
         }
 
-        this.addGameObject(new Checkpoint(1200, bottom-100, 20, 50, Images.checkpoint));
+        this.addGameObject(new Checkpoint(1200, bottom-120, 20, 50, Images.checkpoint));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
          

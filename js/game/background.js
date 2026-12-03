@@ -12,7 +12,7 @@ class BG extends GameObject
     
     draw(ctx)
     {
-        
+        ctx.drawImage(this.image, this.game.camera.x, this.game.camera.y, this.width, this.height);
     }
 }
 
