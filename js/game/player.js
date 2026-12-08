@@ -89,7 +89,7 @@ class Player extends GameObject
         if(this.fireCount <= 0)
         {
             //AudioFiles.fire.loop = true;
-            AudioFiles.fire.play();
+            //AudioFiles.fire.play();
             let rend = this.getComponent(Renderer);
             let x = this.x + rend.width/2;
             let y = this.y + rend.width/2;
@@ -109,9 +109,9 @@ class Player extends GameObject
             {
                 if(physics.isColliding(c.getComponent(Physics)))
                 {
-                    let ps = new ParticleSystem(c.x, c.y, 'yellow', 20, 1, 0.5);
+                    let ps = new ParticleSystem(c.x, c.y, 'red', 20, 1, 0.5);
                     this.game.addGameObject(ps);
-                    this.score += 10;
+                    this.score += 1;
                     console.log(this.score);
                     this.game.removeGameObject(c);
                 }

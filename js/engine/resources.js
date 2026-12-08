@@ -20,7 +20,7 @@ const AudioFiles = {
 Images.player.src = './resources/images/player/Santa.png'; // Update the image path
 Images.tile.src = './resources/images/GrassMid.png';
 // Set the source of the enemy image.
-Images.enemy.src = './resources/images/enemy/enemy.png'; // Update the image path
+Images.enemy.src = './resources/images/enemy/grinch.png'; // Update the image path
 Images.collectible.src = "./resources/images/collectible/present.png";
 Images.checkpoint.src = "./resources/images/checkpoint/darkcheckpoint.png";
 Images.projectile.src = "./resources/images/player/Santa.png";

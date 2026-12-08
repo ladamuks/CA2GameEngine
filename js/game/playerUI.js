@@ -12,7 +12,7 @@ class PlayerUI extends GameObject
     update(deltaTime)
     {
         let player = this.game.gameObjects.filter(obj => obj.tag === "player")[0];
-        this.uiComp.setText("Lives: " + player.lives + " " + "Score: " + player.score);
+        this.uiComp.setText("Lives: " + player.lives + " " + "Presents Collected: " + player.score);
         super.update(deltaTime);
     }
 }

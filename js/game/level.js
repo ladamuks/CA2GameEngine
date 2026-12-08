@@ -36,7 +36,11 @@ class Level extends Game
                         new Platform(1100, bottom-70, 150, 20, 'brown', Images.tile),
                         new Platform(1500, bottom-100, 150, 20, 'brown', Images.tile),
                         new Platform(1350, bottom-85, 50, 20, 'brown', Images.tile),
-                        new Platform(1800, bottom-130, 600, 20, 'brown', Images.tile)];    
+                        new Platform(1800, bottom-130, 600, 20, 'brown', Images.tile),
+                        new Platform(2850, bottom-300, 120, 20, 'brown', Images.tile),
+                        new Platform(2600, bottom-400, 50, 20, 'brown', Images.tile),
+                        new Platform(2300, bottom-500, 150, 20, 'brown', Images.tile),
+                        new Platform(2550, bottom-180, 400, 20, 'brown', Images.tile)];    
         for(const p of platforms)
         {
             this.addGameObject(p);
@@ -45,6 +49,7 @@ class Level extends Game
         let collectibles = [new Collectible(150, bottom-430, 30, 30, 'red', Images.collectible),
                             new Collectible(820, bottom-280, 30, 30, 'red', Images.collectible),
                             new Collectible(1360, bottom-115, 30, 30, 'red', Images.collectible),
+                            new Collectible(2610, bottom-425, 30, 30, 'red', Images.collectible),
                             new Collectible(800, bottom-50, 30, 30, 'red', Images.collectible)];
         for(const c of collectibles)
         {
