@@ -25,6 +25,7 @@ class Game {
     this.camera = new Camera(null, this.canvas.width, this.canvas.height);
     this.pause = false;
     this.isGameOver = false;
+    this.isWin = false;
   }
 
   // This method resizes the canvas to fill the window, with a small margin.
@@ -147,6 +148,12 @@ class Game {
   gameOver()
   {
       this.isGameOver = true;
+      this.pause = true;
+  }
+  
+  win()
+  {
+      this.isWin = true;
       this.pause = true;
   }
   

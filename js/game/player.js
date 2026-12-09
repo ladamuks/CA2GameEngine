@@ -135,6 +135,32 @@ class Player extends GameObject
         }
     }
     
+    checkHouse()
+    {
+       const physics = this.getComponent(Physics);
+        let houses = this.game.gameObjects.filter(obj => obj.tag === "house");
+        for(const h of houses)
+        {
+            if(physics.isColliding(h.getComponent(Physics)))
+            {
+                if(physics.isColliding(h.getComponent(Physics)))
+                {
+                    let ps = new ParticleSystem(h.x, h.y, 'red', 20, 1, 0.5);
+                    this.game.addGameObject(ps);
+                }
+                if(this.score >= 5)
+                {
+                    this.game.win();
+                    this.ifWon();
+                }
+                else
+                {
+                    alert("You need more Presents!");
+                }
+            }
+        } 
+    }
+    
     startJump()
     {
         if(this.isOnPlatform)
@@ -165,6 +191,14 @@ class Player extends GameObject
     setCheckpoint(lastpoint)
     {
         this.lastStart = lastpoint;
+    }
+    
+    ifWon()
+    {
+        this.game.isWin();
+        this.game.isRunning = false;
+        let winner = new Winner(this.game.canvas.id);
+        winner.start();
     }
 }
 

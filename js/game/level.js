@@ -9,6 +9,7 @@ import {Images} from "../engine/resources.js"
 import PlayerUI from "./playerUI.js"
 import Button from "./button.js"
 import BG from "./background.js"
+import House from "./house.js"
 
 class Level extends Game
 {
@@ -74,6 +75,7 @@ class Level extends Game
         this.addGameObject(new Checkpoint(1200, bottom-120, 20, 50, Images.checkpoint));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
+        this.addGameObject(new House(1900, bottom-500,100,100, Images.house));
     }
 }
 
