@@ -24,6 +24,7 @@ class Game {
     // Instantiate a new camera without a target and with dimensions equal to the canvas size.
     this.camera = new Camera(null, this.canvas.width, this.canvas.height);
     this.pause = false;
+    this.isGameOver = false;
   }
 
   // This method resizes the canvas to fill the window, with a small margin.
@@ -63,14 +64,19 @@ class Game {
             this.update();
             this.camera.update();
         }
+        
         // Draw the game objects on the canvas.
         this.draw();
+
     }
     
     // Update the last frame time.
     this.lastFrameTime = currentFrameTime;
     // Request the next animation frame, which will call this method again.
-    requestAnimationFrame((timestamp) => this.gameLoop(timestamp));
+    if(this.isRunning)
+    {
+        requestAnimationFrame((timestamp) => this.gameLoop(timestamp));
+    }
   }
     // This method resizes the canvas to fill the window, with a small margin.
     resizeCanvas() {
@@ -87,13 +93,6 @@ class Game {
     this.gameObjects = this.gameObjects.filter(obj => !this.gameObjectsToRemove.includes(obj));
     // Clear the list of game objects to remove.
     this.gameObjectsToRemove = [];
-    
-    if(this.y > this.canvas.height, this.canvas.width)
-    {
-        this.lives--;
-        this.x = this.lastStart;
-        this.y = this.lastStart;
-    }
   }
 
   // This method draws all the game objects on the canvas.
@@ -144,7 +143,14 @@ class Game {
     // Restart the game.
     this.start();
   }
-}
+  
+  gameOver()
+  {
+      this.isGameOver = true;
+      this.pause = true;
+  }
+  
+  }
 
 // The Game class is then exported as the default export of this module.
 export default Game;

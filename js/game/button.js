@@ -47,6 +47,12 @@ class Button extends GameObject
             {
                 this.game.pauseGame();
             }
+            if(this.text === "Retry?")
+            {
+                let level = new Level(this.game.canvas.id);
+                document.removeEventListener("click", this.handler, false);
+                level.start();
+            }
 
         }    
     }

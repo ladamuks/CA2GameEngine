@@ -6,7 +6,8 @@ const Images = {
   tile: new Image(),
   checkpoint: new Image(),
   projectile: new Image(),
-  background: new Image()
+  background: new Image(),
+  house: new Image()
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
@@ -23,7 +24,8 @@ Images.tile.src = './resources/images/GrassMid.png';
 Images.enemy.src = './resources/images/enemy/grinch.png'; // Update the image path
 Images.collectible.src = "./resources/images/collectible/present.png";
 Images.checkpoint.src = "./resources/images/checkpoint/darkcheckpoint.png";
-Images.projectile.src = "./resources/images/player/Santa.png";
+Images.projectile.src = "./resources/images/projectile/snowball.png";
 Images.background.src = "./resources/images/background/winter.jpg";
+Images.house.src = "./resources/images/finish/house.png";
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 export { Images, AudioFiles };

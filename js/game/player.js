@@ -4,6 +4,7 @@ import Input from "../engine/input.js"
 import Physics from "../engine/physics.js"
 import ParticleSystem from "../engine/particleSystem.js"
 import Projectile from "./projectile.js"
+import GameOver from "./gameOver.js"
 import {Images, AudioFiles} from "../engine/resources.js"
 
 class Player extends GameObject
@@ -80,6 +81,21 @@ class Player extends GameObject
                 }
             }
         }
+        
+        if(this.y > this.game.canvas.height && this.lives > 0)
+        {
+            this.lives--;
+            this.x = this.lastStart.x;
+            this.y = this.lastStart.y;
+        }
+        if(this.lives <= 0 && !this.game.isGameOver)
+        {
+            this.game.gameOver();
+            this.game.isRunning = false;
+            let gameOver = new GameOver(this.game.canvas.id);
+            gameOver.start();
+        }
+    
         this.checkCollectible();
         super.update(deltaTime);
     }
