@@ -20,8 +20,10 @@
             <file>file:/C:/xampp/htdocs/CA2GameEngine/js/game/menu.js</file>
             <file>file:/C:/xampp/htdocs/CA2GameEngine/index.html</file>
             <file>file:/C:/xampp/htdocs/CA2GameEngine/js/game/gameOver.js</file>
-            <file>file:/C:/xampp/htdocs/CA2GameEngine/js/game/house.js</file>
+            <file>file:/C:/xampp/htdocs/CA2GameEngine/js/game/houseFinish.js</file>
             <file>file:/C:/xampp/htdocs/CA2GameEngine/js/game/winner.js</file>
+            <file>file:/C:/xampp/htdocs/CA2GameEngine/resources/images/finish/house.png</file>
+            <file>file:/C:/xampp/htdocs/CA2GameEngine/js/engine/renderer.js</file>
         </group>
     </open-files>
 </project-private>

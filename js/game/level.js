@@ -5,11 +5,11 @@ import Platform from "./platform.js"
 import Collectible from "./collectible.js"
 import Enemy from "./enemy.js"
 import Checkpoint from "./checkpoint.js"
-import {Images} from "../engine/resources.js"
+import {Images, AudioFiles} from "../engine/resources.js"
 import PlayerUI from "./playerUI.js"
 import Button from "./button.js"
 import BG from "./background.js"
-import House from "./house.js"
+import HouseFinish from "./houseFinish.js"
 
 class Level extends Game
 {
@@ -60,6 +60,12 @@ class Level extends Game
         {
             this.addGameObject(c);
         }
+                        
+        let houses = [new HouseFinish(1900, bottom-480,100,100,Images.house)];
+        for(const h of houses)
+        {
+            this.addGameObject(h);
+        }
         
         let enemies = [new Enemy(600, bottom-50, 35, 50, Images.enemy, 150),
                        new Enemy(1100, bottom-120, 35, 50, Images.enemy, 100),
@@ -71,12 +77,20 @@ class Level extends Game
         {
             this.addGameObject(e);
         }
+        
 
         this.addGameObject(new Checkpoint(1200, bottom-120, 20, 50, Images.checkpoint));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
-        this.addGameObject(new House(1900, bottom-500,100,100, Images.house));
+        this.startMusic();
+    }
+    
+    startMusic()
+    {
+        AudioFiles.backgroundm.loop = true;
+        AudioFiles.backgroundm.play();
     }
 }
+
 
 export default Level

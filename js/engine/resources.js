@@ -6,12 +6,13 @@ const Images = {
   tile: new Image(),
   checkpoint: new Image(),
   projectile: new Image(),
-  background: new Image(),
-  house: new Image()
+  house: new Image(),
+  background: new Image()
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
 const AudioFiles = {
+  backgroundm: new Audio("./resources/audio/backgroundm.mp3"),
   jump: new Audio ('./resources/audio/jump.mp3'), // The file path of the jump sound.
   collect: new Audio ('./resources/audio/collect.mp3') // The file path of the collect sound.
   // Add more audio file paths as needed
@@ -26,6 +27,6 @@ Images.collectible.src = "./resources/images/collectible/present.png";
 Images.checkpoint.src = "./resources/images/checkpoint/darkcheckpoint.png";
 Images.projectile.src = "./resources/images/projectile/snowball.png";
 Images.background.src = "./resources/images/background/winter.jpg";
-Images.house.src = "./resources/images/finish/house.png";
+Images.house.src = "./resources/images/finish/winterHouse.png";
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 export { Images, AudioFiles };

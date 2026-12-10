@@ -5,6 +5,7 @@ import Physics from "../engine/physics.js"
 import ParticleSystem from "../engine/particleSystem.js"
 import Projectile from "./projectile.js"
 import GameOver from "./gameOver.js"
+import Winner from "./winner.js"
 import {Images, AudioFiles} from "../engine/resources.js"
 
 class Player extends GameObject
@@ -22,6 +23,8 @@ class Player extends GameObject
         this.isJumping = false;
         this.jumpTime = 1;
         this.jumpTimer = 0;
+        
+        this.hasWon = false;
         
         this.lives = 3;
         this.score = 0;
@@ -97,6 +100,7 @@ class Player extends GameObject
         }
     
         this.checkCollectible();
+        this.checkHouse();
         super.update(deltaTime);
     }
     
@@ -138,28 +142,23 @@ class Player extends GameObject
     checkHouse()
     {
        const physics = this.getComponent(Physics);
-        let houses = this.game.gameObjects.filter(obj => obj.tag === "house");
+       let houses = this.game.gameObjects.filter((obj) => obj.tag === "house");
         for(const h of houses)
         {
             if(physics.isColliding(h.getComponent(Physics)))
             {
-                if(physics.isColliding(h.getComponent(Physics)))
-                {
-                    let ps = new ParticleSystem(h.x, h.y, 'red', 20, 1, 0.5);
-                    this.game.addGameObject(ps);
-                }
                 if(this.score >= 5)
                 {
-                    this.game.win();
-                    this.ifWon();
-                }
-                else
-                {
-                    alert("You need more Presents!");
+                    if(!hasWon)
+                    {
+                        this.hasWon = true;
+                        this.ifWon();
+                    }
+                        
                 }
             }
-        } 
-    }
+        }
+    } 
     
     startJump()
     {
@@ -195,8 +194,8 @@ class Player extends GameObject
     
     ifWon()
     {
-        this.game.isWin();
         this.game.isRunning = false;
+        this.game.pause = true;
         let winner = new Winner(this.game.canvas.id);
         winner.start();
     }
